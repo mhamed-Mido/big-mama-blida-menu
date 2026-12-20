@@ -1,0 +1,59 @@
+
+/* =========================
+   CATEGORY SECTION
+========================= */
+
+.category-section {
+  padding: 85px 8%;
+  scroll-margin-top: 100px;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 45px;
+  position: relative;
+}
+
+.category-header img {
+  width: 125px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 2px solid rgba(229, 57, 53, 0.65);
+  box-shadow: 0 8px 30px rgba(229, 57, 53, 0.22);
+  transition: transform 0.3s ease;
+}
+
+.category-header img:hover {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.category-header h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 5vw, 3.8rem);
+  font-weight: 900;
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: -1.5px;
+  position: relative;
+}
+
+.category-header h2::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 5px;
+  margin-top: 9px;
+  background: var(--color-primary);
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(229, 57, 53, 0.5);
+}
+
+.category-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+

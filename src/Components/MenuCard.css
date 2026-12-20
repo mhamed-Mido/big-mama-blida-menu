@@ -1,0 +1,103 @@
+
+/* =========================
+   MENU CARD
+========================= */
+
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px;
+
+  background: linear-gradient(
+    145deg,
+    #292323,
+    #211d1d 65%,
+    #261b1b
+  );
+
+  border: 1px solid rgba(229, 57, 53, 0.15);
+  border-radius: 18px;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.25),
+    0 3px 12px rgba(183, 28, 28, 0.07);
+
+  position: relative;
+  overflow: hidden;
+
+  transition: all 0.35s ease;
+}
+
+.menu-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--color-primary);
+  opacity: 0.8;
+}
+
+.menu-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(229, 57, 53, 0.55);
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.35),
+    0 5px 25px rgba(229, 57, 53, 0.15);
+}
+
+.menu-card-info h3 {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--color-text);
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.menu-card-info p {
+  color: #BDB5B5;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.menu-card-prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.menu-price {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+
+  background: rgba(229, 57, 53, 0.12);
+  border: 1px solid rgba(229, 57, 53, 0.25);
+  border-radius: 10px;
+
+  transition: all 0.25s ease;
+}
+
+.menu-price:hover {
+  background: rgba(229, 57, 53, 0.22);
+  border-color: var(--color-primary);
+}
+
+.price-size {
+  color: #C7BABA;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.price-value {
+  color: #FF625D;
+  font-size: 1rem;
+  font-weight: 900;
+}

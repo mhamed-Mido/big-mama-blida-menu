@@ -1,0 +1,301 @@
+
+/* =====================================
+   CATEGORY NAVIGATION
+===================================== */
+
+.category-navigation {
+  padding: 90px 8% 100px;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(183, 28, 28, 0.12),
+      transparent 65%
+    ),
+    #171717;
+  position: relative;
+  overflow: hidden;
+}
+
+/* SECTION TITLE */
+
+.category-navigation h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4vw, 3.3rem);
+  font-weight: 900;
+  color: var(--color-text);
+  text-align: center;
+  letter-spacing: -1.5px;
+  margin-bottom: 55px;
+  position: relative;
+}
+
+.category-navigation h2::before {
+  content: "DISCOVER";
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: var(--color-primary);
+  margin-bottom: 13px;
+}
+
+.category-navigation h2::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 4px;
+  background: var(--color-primary);
+  border-radius: 10px;
+  margin: 18px auto 0;
+  box-shadow: 0 0 18px rgba(229, 57, 53, 0.65);
+}
+
+/* GRID */
+
+.category-navigation-grid {
+  max-width: 1400px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* CATEGORY CARD */
+
+.category-navigation-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+
+  height: 340px;
+  min-width: 0;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: #252020;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    0 3px 12px rgba(183, 28, 28, 0.08);
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* IMAGE */
+
+.category-navigation-card img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.7s ease;
+}
+
+/* DARK GRADIENT OVERLAY */
+
+.category-navigation-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.65) 35%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+
+  transition: background 0.4s ease;
+}
+
+/* RED GLOW */
+
+.category-navigation-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+  border: 1px solid transparent;
+
+  background: linear-gradient(
+    135deg,
+    rgba(229, 57, 53, 0.45),
+    transparent 55%
+  );
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.4s ease;
+}
+
+/* CATEGORY NAME */
+
+.category-navigation-card h3 {
+  width: 100%;
+  padding: 25px;
+
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 900;
+  color: white;
+
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  transition: transform 0.4s ease;
+}
+
+.category-navigation-card h3::after {
+  content: "↗";
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+
+  font-size: 1.1rem;
+
+  opacity: 0;
+  transform: translate(-8px, 8px);
+
+  transition: all 0.4s ease;
+}
+
+/* HOVER EFFECTS */
+
+.category-navigation-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(229, 57, 53, 0.7);
+
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.45),
+    0 8px 30px rgba(229, 57, 53, 0.2);
+}
+
+.category-navigation-card:hover img {
+  transform: scale(1.12);
+}
+
+.category-navigation-card:hover::before {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.98) 0%,
+    rgba(0, 0, 0, 0.72) 45%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+.category-navigation-card:hover::after {
+  opacity: 1;
+}
+
+.category-navigation-card:hover h3 {
+  transform: translateY(-5px);
+}
+
+.category-navigation-card:hover h3::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.category-navigation-card:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 5px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+  .category-navigation {
+    padding: 75px 6%;
+  }
+
+  .category-navigation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .category-navigation-card {
+    height: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  .category-navigation {
+    padding: 60px 5%;
+  }
+
+  .category-navigation h2 {
+    font-size: 2.2rem;
+    margin-bottom: 35px;
+  }
+
+  .category-navigation-grid {
+    gap: 13px;
+  }
+
+  .category-navigation-card {
+    height: 230px;
+    border-radius: 13px;
+  }
+
+  .category-navigation-card h3 {
+    padding: 15px;
+    font-size: 1.15rem;
+  }
+
+  .category-navigation-card h3::after {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .category-navigation-card {
+    height: 195px;
+  }
+
+  .category-navigation-card h3 {
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  .category-navigation-card h3::after {
+    width: 26px;
+    height: 26px;
+  }
+}
